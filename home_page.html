@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JapaGameField - Learn Japanese the Fun Way</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe6f0 0%, #e6f7ff 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            text-align: center;
+            padding: 50px 0;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 0 0 20px 20px;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            background: url('https://via.placeholder.com/1920x600/ffb3ba/ffffff?text=Cherry+Blossoms') no-repeat center center;
+            background-size: cover;
+            color: white;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 20px 20px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .floating-letters {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .letter {
+            position: absolute;
+            font-size: 2em;
+            color: rgba(255, 255, 255, 0.7);
+            animation: float 6s ease-in-out infinite;
+        }
+        .letter:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .letter:nth-child(2) { top: 30%; right: 15%; animation-delay: 1s; }
+        .letter:nth-child(3) { top: 50%; left: 20%; animation-delay: 2s; }
+        .letter:nth-child(4) { top: 70%; right: 10%; animation-delay: 3s; }
+        .letter:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ff6b9d;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 0 10px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #ff4a7a;
+        }
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #ff6b9d;
+        }
+        .intro {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 50px;
+        }
+        .icons {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .icon-item {
+            text-align: center;
+            width: 30%;
+            margin-bottom: 30px;
+        }
+        .icon-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .step {
+            text-align: center;
+            width: 30%;
+            margin-bottom: 30px;
+        }
+        .step h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #ff6b9d;
+        }
+        .testimonials {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 80px 0;
+        }
+        .testimonial {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        footer .btn {
+            background: #ff6b9d;
+            margin-top: 20px;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>JapaGameField</h1>
+            <p>Learn Japanese letters the fun way!</p>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="floating-letters">
+            <div class="letter">あ</div>
+            <div class="letter">ア</div>
+            <div class="letter">ん</div>
+            <div class="letter">カ</div>
+            <div class="letter">い</div>
+        </div>
+        <div class="hero-content container">
+            <h1>🎌 Welcome to JapaGameField!</h1>
+            <p>Learn Japanese letters the fun way — play, earn, and master Hiragana & Katakana!</p>
+            <a href="#learn-more" class="btn">🎮 Start Learning Now</a>
+            <a href="#about" class="btn">📚 Learn More</a>
+        </div>
+    </section>
+
+    <section id="learn-more" class="container">
+        <h2 class="section-title">🧩 What Is JapaGameField?</h2>
+        <p class="intro">JapaGameField turns learning Japanese into a game! Whether you’re a beginner or just curious, you’ll master Hiragana and Katakana through mini-games, challenges, and rewards.</p>
+        <div class="icons">
+            <div class="icon-item">
+                <h3>🎯 Play games to learn!</h3>
+                <p>Interactive games for each letter set.</p>
+            </div>
+            <div class="icon-item">
+                <h3>🧠 Boost memory with fun quizzes!</h3>
+                <p>Quizzes to reinforce learning.</p>
+            </div>
+            <div class="icon-item">
+                <h3>🎖️ Earn points and badges as you level up!</h3>
+                <p>Gamify your progress.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">🕹️ How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <h3>1. Play & Learn</h3>
+                <p>Enjoy interactive games for each Japanese letter set.</p>
+            </div>
+            <div class="step">
+                <h3>2. Earn & Unlock</h3>
+                <p>Gain XP and badges for each level completed.</p>
+            </div>
+            <div class="step">
+                <h3>3. Track & Improve</h3>
+                <p>See your learning progress grow over time!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">💎 Features</h2>
+        <div class="features">
+            <div class="feature-card">
+                <h3>🗾 Learn through play</h3>
+                <p>Fun and engaging games.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔊 Hear real pronunciation</h3>
+                <p>Audio support for accurate learning.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎨 Cute Japanese-inspired design</h3>
+                <p>Beautiful and motivating visuals.</p>
+            </div>
+            <div class="feature-card">
+                <h3>👾 Compete with friends (coming soon)</h3>
+                <p>Social features in development.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔥 Learn Kanji next (future feature!)</h3>
+                <p>Expand your knowledge.</p>
+            </div>
+            <div class="feature-card">
+                <h3>👨‍🏫 Personalized learning</h3>
+                <p>Adaptive to your pace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">👨‍🏫 About Us</h2>
+        <p class="intro">JapaGameField was created by students passionate about both gaming and Japanese culture. Our mission: make learning fun, simple, and interactive — for everyone.</p>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">💬 Testimonials</h2>
+            <div class="testimonial">
+                <p>“It feels like playing, not studying!” – Kenji</p>
+            </div>
+            <div class="testimonial">
+                <p>“Finally a fun way to learn Hiragana!” – Sarah</p>
+            </div>
+            <div class="testimonial">
+                <p>“I can remember letters easily now!” – Mika</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 JapaGameField</p>
+            <a href="#" class="btn">Start Learning Today – It’s Free!</a>
+            <p>Contact: info@japagamefield.com</p>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">🐦</a>
+                <a href="#">📷</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
